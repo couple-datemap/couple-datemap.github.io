@@ -61,8 +61,8 @@ h1{margin:26px 0 4px;font-size:clamp(40px,7vw,58px);line-height:1.05;text-wrap:b
     </div>
     <h1 class="hand">아워스팟 데이트맵</h1>
     <p class="en-title">Our Spot · Seoul Date Map</p>
-    <p class="intro">5년차 장기연애 커플이 직접 다녀온 서울 데이트 스팟을 지도에 모았어요.
-      <span>Date spots in Seoul. We tried every one of them as a couple of five years.</span></p>
+    <p class="intro">5년차 장기연애 커플이 직접 다녀온 서울 데이트 스팟을 지도에 모았어요. 여수 당일치기 코스도 있어요.
+      <span>Date spots in Seoul, plus a day trip to Yeosu. We tried every one of them as a couple of five years.</span></p>
   </div>
 </header>
 
@@ -85,7 +85,7 @@ h1{margin:26px 0 4px;font-size:clamp(40px,7vw,58px);line-height:1.05;text-wrap:b
 </style>
 <main class="wrap">
   <section class="mapcard" id="map" aria-label="데이트 스팟 지도 / Map of the date spots">
-    <svg class="map" viewBox="0 0 1000 716" role="img" aria-label="마포구 지도: 한강, 지하철역, 데이트 스팟 핀, 지도 밖 옥수 스팟 안내 / Map of Mapo with the Han River, stations and pinned spots, plus a marker for the Oksu spot off the map">
+    <svg class="map" viewBox="0 0 1000 716" role="img" aria-label="마포구 지도: 한강, 지하철역, 데이트 스팟 핀, 지도 밖 옥수 스팟과 여수 코스 안내 / Map of Mapo with the Han River, stations and pinned spots, plus markers for the Oksu spot and the Yeosu course off the map">
       <path d="M-182 129 L46 258 L250 372 L432 501 L614 616 L796 702 L1000 765 L1000 1008 L796 945 L614 859 L432 745 L250 616 L46 501 L-182 372 Z" style="fill:var(--river)"/>
       <polyline points="-30 214,46 244,250 358,350 425" fill="none" style="stroke:var(--park)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
       <polyline points="585 402,829 171,1010 20" fill="none" stroke="#00a84d" stroke-width="7" stroke-linecap="round" opacity=".8"/>
@@ -127,6 +127,20 @@ h1{margin:26px 0 4px;font-size:clamp(40px,7vw,58px);line-height:1.05;text-wrap:b
   <section class="spots" id="spots" aria-label="데이트 스팟 / Date spots"></section>
 
 <style>
+.trip{margin:40px 0 0;scroll-margin-top:16px}
+.trip-h{margin:0;font-size:clamp(34px,5vw,44px);line-height:1.1}
+.trip-p{margin:6px 0 0;max-width:640px}
+.trip-p span{display:block;color:var(--muted);font-size:14px}
+#yeosu:target .trip-h{text-decoration:underline 4px var(--yel);text-underline-offset:8px}
+</style>
+  <section class="trip" id="yeosu" aria-label="여수 데이트 코스 / Yeosu day trip">
+    <h2 class="trip-h hand">여수 당일치기 데이트 코스</h2>
+    <p class="trip-p">무슬소리 → 오동도 → 풀뿌리 흑두부 순서로 돌면 하루 코스 완성이에요.
+      <span>A day in Yeosu: a café by the pebble beach, a walk around Odongdo, then black-tofu dinner on the way home.</span></p>
+    <div class="spots" id="spots-yeosu"></div>
+  </section>
+
+<style>
 footer{padding:26px 0 40px;color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
 </style>
@@ -165,7 +179,21 @@ const S=[
   x2:["Instagram","https://www.instagram.com/oretachicurry.korea/"],x:854,y:177,hx:898,hy:168},
  {n:7,ko:"달맞이봉공원",en:"Dalmaji Park",short:"옥수 달맞이봉공원",area:"옥수 Oksu",img:"img/7-dalmaji.jpg",alt:"달맞이봉공원에서 본 한강과 동호대교 야경 / Night view of the Han River and Dongho Bridge from Dalmaji Park",
   d:"옥수역에서 걸어서 5분, 숲길 계단만 조금 오르면 한강 야경이 한눈에. 서울시 선정 우수조망명소고 입장료는 0원이에요.",de:"Five minutes on foot from Oksu Station: a short climb through the trees to a free view over the Han River at night. Open 24 hours.",
-  a:"서울 성동구 금호동4가 산27 (옥수역 근처)",ae:"San 27, Geumho-dong 4-ga, Seongdong-gu, Seoul (near Oksu Station)",q:"달맞이공원 서울 성동구 금호동4가 산27",nv:"달맞이봉공원",off:true}
+  a:"서울 성동구 금호동4가 산27 (옥수역 근처)",ae:"San 27, Geumho-dong 4-ga, Seongdong-gu, Seoul (near Oksu Station)",q:"달맞이공원 서울 성동구 금호동4가 산27",nv:"달맞이봉공원",off:true},
+ {n:8,ko:"프레젠트모먼트",en:"Present Moment",area:"망원 Mangwon",img:"img/8-presentmoment.jpg",alt:"벽돌 벽 사이로 열린 숨은 입구 / The hidden door in the brick wall",
+  d:"벽돌 벽 뒤에 숨은 입구를 찾아 들어가는 '산타의 비밀창고'. 기차 도는 미니 마을, 인형, 카드, 핫초코까지 크리스마스 용품만 가득해요. 오후 1시~9시, 월요일 휴무.",
+  de:"A Christmas shop hidden behind a brick wall: find the door, then browse a miniature village, plush toys, cards and cocoa. 1–9 PM, closed Mondays.",
+  a:"서울 마포구 동교로 49-1",ae:"49-1 Donggyo-ro, Mapo-gu, Seoul",q:"프레젠트모먼트 Present Moment 서울 마포구 동교로 49-1",nv:"프레젠트모먼트 망원",
+  x2:["Website","https://presentmoment.kr/"],x:447,y:299,hx:520,hy:320},
+ {n:9,ko:"무슬소리",en:"Museul Sori café",area:"여수 돌산 Dolsan, Yeosu",img:"img/9-musulsori.jpg",alt:"조약돌 테이블 위 음료 두 잔 / Two drinks on a pebble table",trip:"yeosu",
+  d:"그림 그린 조약돌이 테이블 가득한 카페. 바로 앞이 무슬목 몽돌 해변이라 산책하기 좋아요.",de:"A café with painted pebbles on the tables, right by Musulmok's pebble beach.",
+  a:"전남 여수시 돌산읍 무슬목길 12-8",ae:"12-8 Musulmok-gil, Dolsan-eup, Yeosu",q:"무슬소리 여수시 돌산읍 무슬목길 12-8",nv:"무슬소리 여수"},
+ {n:10,ko:"오동도",en:"Odongdo Island",area:"여수 Yeosu",img:"img/10-odongdo.jpg",alt:"오동도 절벽 사이 바다 동굴 / Sea cave between the cliffs on Odongdo",trip:"yeosu",
+  d:"방파제 길을 건너 동백숲 산책길을 따라 걸으면 절벽 사이 바다 동굴까지 이어져요.",de:"Cross the breakwater and follow the camellia forest trail to sea cliffs and a sea cave.",
+  a:"전남 여수시 오동도",ae:"Odongdo Island, Yeosu",q:"오동도 여수",nv:"오동도"},
+ {n:11,ko:"풀뿌리 흑두부",en:"Pulppuri Black Tofu",area:"여수 율촌 Yulchon, Yeosu",img:"img/11-pulppuri.jpg",alt:"흑두부와 보쌈, 김치 한 접시 / Black tofu, bossam and kimchi on one plate",trip:"yeosu",
+  d:"2007년부터 해온 재래식 손두부집. 흑두부 보쌈에 김치까지 한 상 가득 나와요.",de:"Handmade black-bean tofu since 2007; get the tofu-and-bossam platter.",
+  a:"전남 여수시 율촌면 서부로 1474",ae:"1474 Seobu-ro, Yulchon-myeon, Yeosu",q:"풀뿌리 흑두부 여수시 율촌면 서부로 1474",nv:"풀뿌리흑두부"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const g=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
@@ -174,18 +202,21 @@ const pin=s=>{
   const lab=`${s.n}. ${esc(s.ko)} / ${esc(s.en)}`;
   if(s.off) return `<a class="pin off" href="#spot-${s.n}" aria-label="${lab} (지도 밖 · off the map)"><g class="lift"><rect class="pill" x="728" y="586" width="262" height="52" rx="26"/><text class="offt" x="859" y="619">${s.n}  ${esc(s.short)} →</text></g></a>`;
   const hx=s.hx??s.x, hy=s.hy??s.y;
-  const lead=s.hx?`<line class="lead" x1="${s.x}" y1="${s.y}" x2="${hx}" y2="${hy}"/><circle class="dot" cx="${s.x}" cy="${s.y}" r="5"/>`:"";
+  const lead=s.hx?`<line class="lead" x1="${s.x}" y1="${s.y}" x2="${hx}" y2="${hy}"/><circle class="dot" cx="${s.x}" cy="${s.y}" r="4"/>`:"";
   return `<a class="pin" href="#spot-${s.n}" aria-label="${lab}">${lead}<g transform="translate(${hx} ${hy})"><g class="lift"><circle cx="0" cy="-46" r="44" fill="transparent"/><path class="drop" d="M0 0C-7-15-27-27-27-47a27 27 0 1 1 54 0C27-27 7-15 0 0Z"/><text x="0" y="-37">${s.n}</text></g></g></a>`;
 };
-document.getElementById("pins").innerHTML=S.map(pin).join("");
-document.getElementById("spots").innerHTML=S.map(s=>`<article class="card" id="spot-${s.n}">
+document.getElementById("pins").innerHTML=S.filter(s=>!s.trip).sort((a,b)=>(b.hx?1:0)-(a.hx?1:0)).map(pin).join("")
+  +`<a class="pin off" href="#yeosu" aria-label="여수 데이트 코스 (지도 밖 · off the map) / Yeosu day trip"><g class="lift"><rect class="pill" x="728" y="518" width="262" height="52" rx="26"/><text class="offt" x="859" y="551">9–11  여수 코스 →</text></g></a>`;
+const card=s=>`<article class="card" id="spot-${s.n}">
  <div class="ph"><img src="${s.img}" alt="${esc(s.alt)}" loading="lazy" width="720" height="720"><a class="num" href="#map" aria-label="지도에서 보기 / Back to map">${s.n}</a></div>
  <div class="body">
   <h2 class="name hand">${esc(s.ko)}</h2><p class="en">${esc(s.en)}</p><span class="chip">${esc(s.area)}</span>
   <p class="ko">${esc(s.d)}</p><p class="desc-en">${esc(s.de)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:""}
   <p class="addr">${esc(s.a)}<span>${esc(s.ae)}</span></p>
   <div class="btns"><a class="btn main" href="${s.cid?"https://maps.google.com/?cid="+s.cid:g(s.q)}">Google Maps</a><a class="btn" href="${nv(s.nv)}">Naver Map</a>${s.x2?`<a class="btn" href="${s.x2[1]}">${esc(s.x2[0])}</a>`:""}</div>
- </div></article>`).join("");
+ </div></article>`;
+document.getElementById("spots").innerHTML=S.filter(s=>!s.trip).map(card).join("");
+document.getElementById("spots-yeosu").innerHTML=S.filter(s=>s.trip).map(card).join("");
 }
 </script>
 </body>
